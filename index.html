@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{ths} SVG Extruder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="panel">
+    <header class="panel-head">
+      <h1>{ths} SVG Extruder</h1>
+      <p class="sub">Drop an SVG and extrude it for real</p>
+    </header>
+
+    <div class="row buttons">
+      <button id="btnOpen" class="btn primary" type="button">Open SVG…</button>
+      <button id="btnExample" class="btn" type="button">Example</button>
+    </div>
+    <input type="file" id="fileInput" accept=".svg,image/svg+xml" hidden>
+
+    <section class="group">
+      <h2>Extrusion</h2>
+
+      <div class="ctrl">
+        <label for="angle">Angle <output id="angleOut">45°</output></label>
+        <input type="range" id="angle" min="0" max="360" step="1" value="45">
+        <div class="presets">
+          <button type="button" data-angle="0">→</button>
+          <button type="button" data-angle="45">↘</button>
+          <button type="button" data-angle="90">↓</button>
+          <button type="button" data-angle="135">↙</button>
+          <button type="button" data-angle="180">←</button>
+          <button type="button" data-angle="225">↖</button>
+          <button type="button" data-angle="270">↑</button>
+          <button type="button" data-angle="315">↗</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <label for="depth">Depth <output id="depthOut">12 %</output></label>
+        <input type="range" id="depth" min="0" max="100" step="0.5" value="12">
+        <span class="hint" id="depthUnits"></span>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Appearance</h2>
+
+      <div class="ctrl">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="flat" selected>Flat (single color)</option>
+          <option value="shaded">Shaded (faces lit)</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label for="darkness">Darkening <output id="darknessOut">35 %</output></label>
+        <input type="range" id="darkness" min="0" max="90" step="1" value="35">
+      </div>
+
+      <div class="ctrl" id="lightRow">
+        <label for="light">Light angle <output id="lightOut">225°</output></label>
+        <input type="range" id="light" min="0" max="360" step="1" value="225">
+      </div>
+
+      <div class="ctrl" id="contrastRow">
+        <label for="contrast">Contrast <output id="contrastOut">40 %</output></label>
+        <input type="range" id="contrast" min="0" max="90" step="1" value="40">
+      </div>
+
+      <div class="ctrl inline">
+        <label class="check"><input type="checkbox" id="useCustom"> Custom body color</label>
+        <input type="color" id="customColor" value="#3a3a3a" disabled>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Quality &amp; View</h2>
+
+      <div class="ctrl">
+        <label for="quality">Curve resolution <output id="qualityOut">1.00×</output></label>
+        <input type="range" id="quality" min="0.25" max="4" step="0.05" value="1">
+        <span class="hint">Higher = finer edges, more path data</span>
+      </div>
+
+      <div class="ctrl">
+        <label class="check"><input type="checkbox" id="cull" checked> Remove hidden back walls</label>
+        <span class="hint">Halves the data size. Disable for exotic paths if needed.</span>
+      </div>
+
+      <div class="ctrl">
+        <label for="bg">Background</label>
+        <select id="bg">
+          <option value="checker">Checkered</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Export</h2>
+      <div class="row buttons">
+        <button id="btnSvg" class="btn primary" type="button">Save SVG</button>
+        <button id="btnPng" class="btn" type="button">PNG</button>
+      </div>
+    </section>
+
+    <footer class="panel-foot">
+      <div id="stats" class="stats"></div>
+      <div id="warn" class="warn" style="display:none"></div>
+    </footer>
+  </aside>
+
+  <main class="stage bg-checker" id="stage">
+    <div class="preview" id="preview"></div>
+    <div class="empty" id="empty">
+      <div class="empty-inner">
+        <div class="empty-icon">⬛</div>
+        <p><strong>Drag an SVG here</strong></p>
+        <p class="sub">or choose "Open SVG…" above</p>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<div class="drop-overlay" id="drop"><div class="drop-box">Drop SVG</div></div>
+
+<!-- Invisible but rendered host: needed for getScreenCTM/getComputedStyle -->
+<div id="host" aria-hidden="true"></div>
+
+<script src="js/svgpath.js"></script>
+<script src="js/extruder.js"></script>
+<script src="js/app.js"></script>
+<script src="js/codepanel.js"></script>
+</body>
+</html>
