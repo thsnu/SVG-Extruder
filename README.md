@@ -2,6 +2,8 @@
 
 A tool that extrudes an SVG file. It creates curved side surfaces from the edges, rather than an offset shadow copy. The elements of the original SVG file always remain on the topmost layer.
 
+**Website:** https://thsnu.github.io/SVG-Extruder/
+
 <img width="2116" height="1344" alt="screenshot" src="https://github.com/user-attachments/assets/335191a9-8a93-4628-a5bf-0f26b4cb6b89" />
 
 
